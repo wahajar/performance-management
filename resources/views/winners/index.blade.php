@@ -1,5 +1,5 @@
 @extends('layouts.winners')
-@section('title', 'Winners Podium')
+@section('title', 'The Best 3 Operators')
 
 @section('content')
 
