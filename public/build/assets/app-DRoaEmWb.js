@@ -1,1 +1,0 @@
-document.querySelector(`input[name="photo"]`).addEventListener(`change`,function(){this.files[0]&&this.files[0].size>2097152&&(alert(`The photo must not be larger than 2 MB.`),this.value=``)});

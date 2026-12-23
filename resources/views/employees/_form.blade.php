@@ -97,12 +97,13 @@
     <button type="submit" class="btn btn-navy"><i class="fas fa-floppy-disk me-1"></i>{{ $employee ? 'Update Employee' : 'Save Employee' }}</button>
 </div>
 
+@push('scripts')
 <script>
-document.getElementById('photo').addEventListener('change', function () {
-    const file = this.files[0];
-    if (file && file.size > 2 * 1024 * 1024) {
-        alert('The photo is too large. Maximum allowed size is 2 MB.');
+document.querySelector('input[name="photo"]')?.addEventListener('change', function () {
+    if (this.files[0] && this.files[0].size > 2 * 1024 * 1024) {
+        alert('The photo must not be larger than 2 MB.');
         this.value = '';
     }
 });
 </script>
+@endpush
