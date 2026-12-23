@@ -85,7 +85,7 @@
                 <div class="progress" style="height: 12px;">
                     <div id="overall-bar" class="progress-bar bg-primary" style="width: 0%"></div>
                 </div>
-                <div class="form-text mt-2">Calculated automatically: (Productivity + Safety + Quality + Compliance) / 4</div>
+                <div class="form-text mt-2">Calculated automatically: (Productivity * Safety * Quality * Compliance)</div>
             </div>
         </div>
     </div>

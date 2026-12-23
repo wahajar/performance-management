@@ -33,6 +33,10 @@
                                 <div class="podium-person {{ $rank === 1 ? 'podium-first' : '' }}">
                                     @if ($rank === 1)
                                         <i class="fas fa-crown crown mb-2"></i>
+                                    @elseif ($rank === 2)
+                                        <i class="fas fa-medal podium-medal crown-silver mb-2"></i>
+                                    @elseif ($rank === 3)
+                                        <i class="fas fa-medal podium-medal crown-bronze mb-2"></i>
                                     @endif
                                     <div class="avatar-ring ring-{{ $icons[$rank] }}">
                                         <x-avatar :employee="$employee" :size="$sizes[$rank]" />
@@ -41,7 +45,8 @@
                                     <div class="text-muted small mb-2">
                                         <i class="fas fa-id-badge me-1"></i>{{ $employee->matricule }}
                                     </div>
-                                    <span class="badge bg-{{ $employee->score_color }} score-badge {{ $rank === 1 ? 'fs-5' : 'fs-6' }}">
+                                    <span class="badge bg-{{ $employee->score_color }} score-badge {{ $rank === 1 ? 'fs-5' : 'fs-6' }}"
+                                        data-score="{{ $employee->overall_score }}">
                                         {{ number_format($employee->overall_score, 1) }}%
                                     </span>
                                 </div>
@@ -75,4 +80,100 @@
             @endif
         </div>
     </div>
+    @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const podium = document.querySelector('.podium-wrap');
+    if (!podium || typeof gsap === 'undefined') return;
+
+    // Respect users who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    // Reveal order: 3rd -> 2nd -> 1st
+    [3, 2, 1].forEach((rank, i) => {
+        const slot = podium.querySelector(`.rank-${rank}`);
+        if (!slot) return;
+
+        const start  = i * 0.5;
+        const step   = slot.querySelector('.podium-step');
+        const person = slot.querySelector('.podium-person');
+        const badge  = slot.querySelector('.score-badge');
+        const crown  = slot.querySelector('.crown, .crown-silver, .crown-bronze');
+
+        // 1. Podium step rises from its base
+        tl.from(step, {
+            scaleY: 0,
+            transformOrigin: '50% 100%',
+            duration: 0.8,
+            ease: 'back.out(1.2)'
+        }, start);
+
+        if (person) {
+            // 2. Employee card pops in
+            tl.from(person, {
+                y: -40,
+                opacity: 0,
+                scale: 0.85,
+                duration: 0.6,
+                ease: 'back.out(1.7)'
+            }, start + 0.4);
+
+            // 3. Inner info staggers in
+            tl.from(person.querySelectorAll('.avatar-ring, h5, .text-muted, .score-badge'), {
+                y: 14,
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.45,
+                stagger: 0.12,
+                ease: 'back.out(2)'
+            }, start + 0.6);
+        }
+
+        // 4. Crown drops in
+        if (crown) {
+            tl.from(crown, {
+                y: -30,
+                rotation: -20,
+                opacity: 0,
+                duration: 0.6,
+                ease: 'bounce.out'
+            }, start + 0.7);
+        }
+
+        // 5. Score counts up
+        if (badge) {
+            const target = parseFloat(badge.dataset.score) || 0;
+            const counter = { value: 0 };
+            badge.textContent = '0.0%';
+
+            tl.to(counter, {
+                value: target,
+                duration: 1.2,
+                ease: 'power1.out',
+                onUpdate: () => {
+                    badge.textContent = counter.value.toFixed(1) + '%';
+                }
+            }, start + 0.9);
+        }
+    });
+
+    // 6. Continuous float on the 1st place crown after intro completes
+    tl.call(() => {
+        const firstCrown = podium.querySelector('.podium-first .crown');
+        if (firstCrown) {
+            gsap.to(firstCrown, {
+                y: -6,
+                duration: 1.2,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut'
+            });
+        }
+    });
+});
+</script>
+@endpush
 @endsection

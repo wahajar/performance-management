@@ -437,6 +437,18 @@ p {
     color: #f2b01e;
 }
 
+.crown-silver {
+    display: block;
+    font-size: 1.5rem;
+    color: #aab4c0;
+}
+
+.crown-bronze {
+    display: block;
+    font-size: 1.5rem;
+    color: #c98a55;
+}
+
 .avatar-ring {
     display: inline-block;
     padding: 4px;

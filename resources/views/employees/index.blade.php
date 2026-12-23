@@ -3,17 +3,27 @@
 @section('title', 'Employees')
 
 @section('content')
+    {{-- Page header --}}
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <div>
             <h1 class="h3 mb-1 text-navy">Operators</h1>
-            <p class="text-muted mb-0">Manage Operators and their performance indicators.</p>
+            <p class="text-muted mb-0">Manage operators and their performance indicators.</p>
         </div>
-        <a href="{{ route('employees.create') }}" class="btn btn-navy mt-3 mt-sm-0">
-            <i class="fas fa-plus me-1"></i> Add Operator
-        </a>
+        <div class="d-flex gap-2 mt-3 mt-sm-0">
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#importModal">
+                <i class="fas fa-file-excel me-1"></i> Import Excel
+            </button>
+            <a href="{{ route('employees.create') }}" class="btn btn-navy">
+                <i class="fas fa-plus me-1"></i> Add Employee
+            </a>
+        </div>
     </div>
 
+    {{-- Skipped-rows alert after an import --}}
+    @include('employees._import-result')
+
     <div class="card shadow-sm border-0">
+
         <div class="card-header bg-white py-3">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <h6 class="m-0 fw-bold text-navy">Operators List</h6>
@@ -130,11 +140,14 @@
         </div>
     </div>
 
+    {{-- Import Excel modal --}}
+    @include('employees._import-modal')
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const input      = document.getElementById('searchInput');
-            const results    = document.getElementById('employees-results');
-            const baseUrl    = @json(route('employees.index'));
+            const input       = document.getElementById('searchInput');
+            const results     = document.getElementById('employees-results');
+            const baseUrl     = @json(route('employees.index'));
             const deleteModal = document.getElementById('deleteModal');
             let timer = null;
             let controller = null;

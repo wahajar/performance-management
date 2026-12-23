@@ -45,23 +45,27 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Live overall score in the employee form
+        // Live overall score in the employee form
     var inputs = document.querySelectorAll('.indicator-input');
     if (inputs.length) {
         var valueEl = document.getElementById('overall-value');
         var barEl = document.getElementById('overall-bar');
+
         var update = function () {
-            var sum = 0;
+            var product = 1;
             inputs.forEach(function (i) {
                 var v = parseFloat(i.value);
                 if (isNaN(v)) v = 0;
-                sum += Math.min(100, Math.max(0, v));
+                product *= Math.min(100, Math.max(0, v));
             });
-            var avg = sum / 4;
+            var avg = product / 1000000;
+
             valueEl.textContent = avg.toFixed(1) + '%';
             barEl.style.width = avg + '%';
             barEl.className = 'progress-bar bg-' +
-                (avg >= 85 ? 'success' : avg >= 70 ? 'primary' : avg >= 50 ? 'warning' : 'danger');
+                (avg >= 65 ? 'success' : avg >= 40 ? 'primary' : avg >= 20 ? 'warning' : 'danger');
         };
+
         inputs.forEach(function (i) { i.addEventListener('input', update); });
         update();
     }

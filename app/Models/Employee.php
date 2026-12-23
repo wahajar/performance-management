@@ -40,12 +40,7 @@ class Employee extends Model
     public function getOverallScoreAttribute(): float
     {
         return round(
-            (
-                $this->productivity +
-                $this->safety +
-                $this->quality +
-                $this->compliance
-            ) / 4,
+            ($this->productivity * $this->safety * $this->quality * $this->compliance) / 1000000,
             2
         );
     }
@@ -97,9 +92,7 @@ class Employee extends Model
     public function scopeRanked(Builder $query): Builder
     {
         return $query
-            ->orderByRaw(
-                '(productivity + safety + quality + compliance) / 4 DESC'
-            )
+            ->orderByRaw('(productivity * safety * quality * compliance)/ 1000000 DESC')
             ->orderBy('full_name');
     }
 }
