@@ -599,6 +599,7 @@
     animation-delay: 1.2s;
 }
 
+
 @keyframes avatarFloat {
     0%, 100% {
         transform: translateY(0);
