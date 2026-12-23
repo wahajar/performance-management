@@ -7,7 +7,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link href="{{ asset('css/dashboard.css') }}" rel="stylesheet">
     @stack('styles')
-    <title>@yield('title', 'Winners Podium')</title>
+    <title>@yield('title', 'Dashboard') | The Best 3 Operators </title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
