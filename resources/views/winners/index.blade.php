@@ -588,6 +588,7 @@
 
 .rank-1 .avatar-ring {
     animation-duration: 3s;
+    animation: avatarFloat 3.5s ease-in-out infinite;
 }
 
 .rank-2 .avatar-ring {
