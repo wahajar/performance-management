@@ -1,13 +1,13 @@
 @extends('layouts.winners')
-@section('title', 'The Best 3 Operators')
+
 
 @section('content')
 
 @php
     $order = [
-        1 => 'order-1 order-md-2',
-        2 => 'order-2 order-md-1',
-        3 => 'order-3 order-md-3'
+        1 => 'order-2',   // center
+        2 => 'order-1',   // left
+        3 => 'order-3'    // right
     ];
 
     $sizes = [1 => 160, 2 => 115, 3 => 115];
@@ -773,7 +773,7 @@
 
     <div class="podium-stage">
 
-        <div class="row g-3 align-items-end justify-content-center">
+        <div class="row g-3 align-items-end justify-content-center flex-nowrap" dir="ltr">
 
             @foreach ($podium as $rank => $employee)
 
